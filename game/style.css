@@ -1,0 +1,144 @@
+/* Wreck Yard — warm workshop styling: timber browns, safety yellow, sky blue. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2118; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f5ead2;
+  display: flex;
+  flex-direction: column;
+}
+
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 16px;
+  background: linear-gradient(#3a2d1d, #2e2314);
+  border-bottom: 3px solid #e8a13a;
+}
+#brand h1 { margin: 0; font-size: 26px; letter-spacing: 0.5px; color: #ffd23e; }
+#brand p { margin: 0; font-size: 12px; color: #cbb391; font-style: italic; }
+
+#toolbar { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+.tool-btn {
+  background: #4a3823;
+  color: #f5ead2;
+  border: 2px solid #6b532f;
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tool-btn:hover { background: #5d4729; border-color: #e8a13a; }
+.tool-btn.active { background: #e8a13a; color: #241708; border-color: #ffd23e; }
+
+#scoreboard { display: flex; gap: 10px; }
+.score-box {
+  background: #241708;
+  border: 2px solid #6b532f;
+  border-radius: 8px;
+  padding: 4px 12px;
+  text-align: center;
+  min-width: 76px;
+}
+.score-label { display: block; font-size: 10px; letter-spacing: 1.5px; color: #cbb391; }
+#score-value, #parts-value { font-size: 22px; font-weight: 800; color: #ffd23e; }
+
+#control-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 16px;
+  background: #33261a;
+}
+#world-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#world-controls label { font-size: 13px; color: #e8dcc3; display: flex; align-items: center; gap: 6px; }
+#world-controls input[type="range"] { width: 110px; accent-color: #e8a13a; }
+.ctl-btn {
+  background: #4a3823;
+  color: #f5ead2;
+  border: 2px solid #6b532f;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ctl-btn:hover { border-color: #ffd23e; }
+#tool-hint { margin: 0 0 0 auto; font-size: 13px; color: #ffd23e; font-style: italic; }
+
+#stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1c150e;
+  overflow: hidden;
+}
+#game-canvas { display: block; background: #a8d8f5; border-radius: 4px; }
+
+#challenge-card {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 250px;
+  background: rgba(36, 23, 8, 0.92);
+  border: 2px solid #e8a13a;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+#challenge-card h2 { margin: 0 0 8px; font-size: 17px; color: #ffd23e; }
+#challenge-select {
+  width: 100%;
+  padding: 6px;
+  border-radius: 6px;
+  background: #4a3823;
+  color: #f5ead2;
+  border: 1px solid #6b532f;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+#challenge-status { margin: 0 0 10px; font-size: 13px; line-height: 1.45; color: #e8dcc3; }
+#stress-meter { margin-bottom: 10px; }
+.meter-label { font-size: 10px; letter-spacing: 1.5px; color: #cbb391; }
+#stress-track {
+  height: 10px;
+  background: #1c150e;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid #6b532f;
+  margin: 3px 0;
+}
+#stress-fill { height: 100%; width: 0%; background: #5da24a; transition: width 0.15s; }
+#stress-value { font-size: 12px; font-weight: 700; color: #ffd23e; }
+#howto { margin: 0; font-size: 11.5px; line-height: 1.5; color: #cbb391; }
+
+#announce {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  background: rgba(36, 23, 8, 0.95);
+  color: #ffd23e;
+  border: 2px solid #ffd23e;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+#announce.show { opacity: 1; }
+
+#helpbar {
+  padding: 7px 16px;
+  background: #241708;
+  font-size: 12.5px;
+  color: #cbb391;
+  text-align: center;
+}
